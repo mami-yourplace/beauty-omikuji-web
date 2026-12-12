@@ -9,9 +9,9 @@ const daikichiMessages = [
     "年末の忙しい朝こそ、保湿と紫外線対策は忘れずに☀️",
     "冬の乾燥対策は、化粧水だけで終わらず乳液やクリームで潤いを守って🧴",
     "一年の疲れを感じたら、ゆっくりお風呂に浸かって自分をいたわろう🛀",
-    //"ケーキを食べるための日🍰クリスマスって素晴らしい🎅",
+    "今日はケーキを食べるために生まれてきた日🍰クリスマスって素晴らしい🎅",
     "大掃除より大切なこと❗️それは今日の自分のご機嫌をとること☕️",
-    "まだ間に合う、クリスマスコフレをチェック🎁見ているだけでも気分は華やか✨",
+    //"まだ間に合う、クリスマスコフレをチェック🎁見ているだけでも気分は華やか✨",
     //"クリスマス限定スイーツ🍰今しか食べれないんだから、楽しまなくちゃ🎄"
 ];
 
@@ -67,9 +67,56 @@ const suekitiMessages = [
     //"今年頑張った自分に、ちょっといいハンドクリームをプレゼント🎀"
 ];
 
+const openDate = new Date();
+const openMonth = openDate.getMonth();
+const openDay = openDate.getDate();
+
+if (openMonth === 11 && (openDay === 24 || openDay === 25)) {
+    document.getElementById("title").textContent = "🎄 美容と健康 おみくじ 🎄";
+}
+
+else if (openMonth === 11 && openDay === 31) {
+    document.getElementById("title").textContent = "🎍 美容と健康 おみくじ 🎍";
+    document.getElementById("omikujiButton").textContent = "🌅 おみくじを引く 🌅";
+}
+
+else if (openMonth === 0 && openDay === 1) {
+    document.getElementById("title").textContent = "🎍 美容と健康 おみくじ 🎍";
+    document.getElementById("omikujiButton").textContent = "🌅 おみくじを引く 🌅";
+}
+
 const button = document.getElementById("omikujiButton");
 
 button.addEventListener("click", function() {
+
+    const today = new Date();
+    const month = today.getMonth();
+    const day = today.getDate();
+
+    if (month === 11 && day === 24) {
+        document.getElementById("result").textContent = "メリークリスマス🎄";
+        document.getElementById("message").textContent = "今日は自分にもプレゼントを。好きなものを食べて、好きなことをして、心が喜ぶ時間を過ごしましょう🎁";
+        return;
+    }
+
+    else if (month === 11 && day === 25) {
+        document.getElementById("result").textContent = "メリークリスマス🎄";
+        document.getElementById("message").textContent = "今日一番の美容液は、あなたの笑顔です。心も体も温かく、幸せなクリスマスをお過ごしください✨";
+        return;
+    }
+
+    else if (month === 11 && day === 31) {
+        document.getElementById("result").textContent = "今年もありがとう🔔";
+        document.getElementById("message").textContent = "できたことも、できなかったことも、全部ひっくるめて今年の自分に花丸を💮今年もおみくじを楽しんでくださり、ありがとうございました。どうぞ良いお年をお迎えください。";
+        return;
+    }
+
+    else if (month === 0 && day === 1) {
+        document.getElementById("result").textContent = "あけましておめでとう㊗️";
+        document.getElementById("message").textContent = "感謝を胸に素敵な一年のスタートを。皆さまにとって良い一年となりますように。";
+        return;
+    }
+
     const result = omikuji[Math.floor(Math.random() * omikuji.length)];
 
     document.getElementById("result").textContent = result;
